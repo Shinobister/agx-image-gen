@@ -1,0 +1,11 @@
+# Dependencies for AGX Image Generation (install inside dustynv/l4t-pytorch container)
+diffusers>=0.30.0
+transformers>=4.40.0
+accelerate>=0.33.0
+safetensors>=0.4.0
+opencv-python-headless
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pillow>=10.0.0
+numpy<2.0  # diffusers compatibility on older PyTorch
+huggingface-hub>=0.25.0

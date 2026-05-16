@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  agx-image-api:
+    image: dustynv/l4t-pytorch:r36.4.0
+    runtime: nvidia
+    gpus: all
+    working_dir: /workspace
+    volumes:
+      - ./scripts:/workspace/scripts:ro
+      - ./models:/workspace/models:ro
+      - ./outputs:/workspace/outputs
+    ports:
+      - "8080:8080"
+    command: >
+      bash -c "
+        pip install -r /workspace/scripts/requirements.txt &&
+        python /workspace/scripts/server.py
+      "
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - TRANSFORMERS_CACHE=/workspace/models/.cache
+    restart: unless-stopped
